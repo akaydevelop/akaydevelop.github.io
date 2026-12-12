@@ -6,22 +6,24 @@
 <title>Cutflow</title>
 <!-- the web version (Add to Home Screen); harmless in the desktop app -->
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#110c0f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cutflow">
-  <script type="module" crossorigin src="/app/assets/index-DIBjYuHw.js"></script>
-  <link rel="stylesheet" crossorigin href="/app/assets/index-Bnf0ltok.css">
+  <script type="module" crossorigin src="/app/assets/index-0-Lz0p2U.js"></script>
+  <link rel="stylesheet" crossorigin href="/app/assets/index-CvVB1xh3.css">
 </head>
 <body class="ai-off">
 
 <div id="app">
   <div id="xpTop" aria-hidden="true"><i id="lvlBar"></i></div>
   <div id="titlebar" data-tauri-drag-region>
-    <button class="brand" id="brand" title="Home"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="17" fill="#ec7f94"/><rect x="13" y="47" width="11" height="5" rx="2.5" fill="#1a1116" opacity=".35"/><rect x="27" y="47" width="15" height="5" rx="2.5" fill="#1a1116" opacity=".35"/><rect x="45" y="47" width="7" height="5" rx="2.5" fill="#1a1116" opacity=".35"/><path d="M18 27.5l9 9 19-19" fill="none" stroke="#1a1116" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Cutflow</span></button>
+    <button class="brand" id="brand" title="Home"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="17" fill="#ec7f94"/><path d="M18 12H46Q51 12 51 17V35.5Q51 38 49 39.6L35 51.2Q32 53.6 29 51.2L15 39.6Q13 38 13 35.5V17Q13 12 18 12Z" fill="#1a1116"/><rect x="19.2" y="25" width="3.6" height="8" rx="1.8" fill="#ec7f94"/><rect x="24.7" y="21.5" width="3.6" height="15" rx="1.8" fill="#ec7f94"/><rect x="30.2" y="18" width="3.6" height="22" rx="1.8" fill="#f2f4db"/><rect x="35.7" y="21.5" width="3.6" height="15" rx="1.8" fill="#ec7f94"/><rect x="41.2" y="25" width="3.6" height="8" rx="1.8" fill="#ec7f94"/></svg><span class="brand-name">Cutflow</span></button>
     <div class="tb-stats" data-tauri-drag-region>
       <div class="tb-acts">
         <button class="ghost iconbtn" id="cmdBtn" title="Quick jump & actions (Ctrl+K)" aria-label="Quick jump"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
@@ -62,23 +64,6 @@
         <div class="welcome-clips" id="welcomeClips"></div>
         <h1>What are we editing today?</h1>
         <p>Start a project from a workflow template. Each stage is a clip on the timeline — take it one tiny step at a time.</p>
-        <div class="onb-card" id="onbCard">
-          <div class="onb-step">
-            <span class="onb-lbl">1. Comfort &amp; look</span>
-            <div class="row" style="justify-content:center">
-              <div class="seg" id="onbTheme"><button type="button" data-v="dark">Dark</button><button type="button" data-v="soft-dark">Soft</button><button type="button" data-v="light">Light</button></div>
-              <div class="seg" id="onbParty"><button type="button" data-v="quiet">Quiet</button><button type="button" data-v="calm">Calm</button><button type="button" data-v="lively">Lively</button></div>
-            </div>
-          </div>
-          <div class="onb-step">
-            <span class="onb-lbl">2. Your rhythm (cheering wins, never guilt)</span>
-            <div class="seg" id="onbRhythm" style="justify-content:center">
-              <button type="button" data-v="flexible">Weekends off + grace</button>
-              <button type="button" data-v="weekly">Weekly goal</button>
-              <button type="button" data-v="off">Hide counters</button>
-            </div>
-          </div>
-        </div>
         <div class="row" style="justify-content:center;margin-top:6px"><button class="primary big-done" id="welcomeNew">+ New project</button></div>
       </section>
 
@@ -257,7 +242,8 @@
     <h2>Park a stray idea</h2>
     <p class="muted small">Drop it here so your brain can let go and get right back to what you were doing.</p>
     <label class="field">Project<select id="parkProj"></select></label>
-    <label class="field">Idea<input id="parkInput" placeholder="e.g. Find a creakier door SFX for 02:43…" autocomplete="off" required></label>
+    <label class="field">Idea or note<textarea id="parkInput" class="park-dlg-input" rows="3" placeholder="e.g. Find a creakier door SFX for 02:43…" autocomplete="off" required></textarea></label>
+    <p class="muted small park-dlg-hint">Enter = new line · Ctrl+Enter = park it</p>
     <div class="dlg-actions">
       <button value="cancel" formnovalidate>Cancel</button>
       <button value="ok" class="primary">Park it</button>
