@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cutflow</title>
+<title>Cutflow</title>
 <!-- the web version (Add to Home Screen); harmless in the desktop app -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
@@ -15,8 +15,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cutflow">
-  <script type="module" crossorigin src="/app/assets/index-BUMflUaC.js"></script>
-  <link rel="stylesheet" crossorigin href="/app/assets/index-BeHSRyDL.css">
+  <script type="module" crossorigin src="/app/assets/index-DdOdMNds.js"></script>
+  <link rel="modulepreload" crossorigin href="/app/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="/app/assets/index-jZ5goBQT.css">
 </head>
 <body class="ai-off">
 
@@ -330,6 +331,17 @@
     <div class="set-card">
       <div class="set-row"><span class="set-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6z"/></svg></span><div class="lbl"><b>Privacy notice</b></div><button type="button" class="ghost" data-privacy-notice>Open</button></div>
       <div class="set-row" id="accountRow" hidden></div>
+      <div class="set-row" id="remoteRow" hidden>
+        <span class="set-i" aria-hidden="true">↗</span>
+        <div class="lbl"><b>Remote MCP</b><span>Claude Duet · ChatGPT</span></div>
+        <button type="button" class="ghost" id="remoteOpen">Manage</button>
+      </div>
+      <div class="set-row" id="mcpRow" hidden data-desktop>
+        <span class="set-i" aria-hidden="true">↗</span>
+        <div class="lbl"><b>MCP</b><span id="mcpStatus"></span></div>
+        <button type="button" class="ghost" id="mcpOpen"></button>
+        <button type="button" id="mcpStop" hidden>Stop sharing</button>
+      </div>
       <div class="set-row" id="driveRow" hidden></div>
     </div>
   </section>
@@ -420,7 +432,7 @@
   <section class="set-sec" data-desktop>   <!-- local AI needs Ollama on this computer: not on the web version -->
     <h3 id="aiSetHead">AI helper</h3>
     <div class="set-card">
-      <div class="set-row ai-intro"><span class="set-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.8 4.8 1.9-4.8 1.9L12 16.9l-1.9-4.8-4.8-1.9 4.8-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><div class="lbl"><b>Runs on this computer</b><span data-i18n="aiIntro">Drafts templates, reworks a stage’s steps and tidies messy reviews. Uses <b>Ollama</b>, a free app — nothing leaves your PC.</span></div></div>
+      <div class="set-row ai-intro"><span class="set-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.8 4.8 1.9-4.8 1.9L12 16.9l-1.9-4.8-4.8-1.9 4.8-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><div class="lbl"><b id="assistantLabel">Assistant</b><span id="assistantHint"></span></div><select id="assistantChoice" aria-labelledby="assistantLabel"></select></div>
       <div class="ai-status" id="aiStatus"><span class="ai-dot"></span><span id="aiStatusText">Checking…</span><span class="spacer"></span><button class="ghost" id="aiRecheck"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg>Check again</button></div>
       <div id="aiNoServer" hidden class="ai-steps">
         <p class="small" data-i18n="aiInstall">Install Ollama, open it, then press <b>Check again</b>. The ✨ buttons appear once it’s running.</p>
@@ -582,6 +594,42 @@
 </dialog>
 
 <!-- the whole UI: src/main.ts imports every part in order -->
-<script src="/app/privacy.js"></script>
+<dialog id="remoteMcp" aria-labelledby="remoteTitle" data-no-i18n>
+  <h2 id="remoteTitle">Remote MCP</h2>
+  <p id="remoteSub"></p>
+  <ol class="rm-steps">
+    <li><span class="rm-num" aria-hidden="true">1</span><div class="rm-body"><p id="remoteStep1"></p>
+      <div class="rm-copy"><input id="remoteUrl" readonly aria-labelledby="remoteStep1" spellcheck="false"><button type="button" id="remoteCopy"></button></div></div></li>
+    <li><span class="rm-num" aria-hidden="true">2</span><div class="rm-body"><p id="remoteStep2"></p></div></li>
+  </ol>
+  <h3 id="remoteAppsTitle"></h3>
+  <p id="remoteAppsStatus" role="status"></p>
+  <div id="remoteApps"></div>
+  <details id="remoteAdvanced">
+    <summary id="remoteAdvLabel"></summary>
+    <p id="remoteInfo"></p>
+    <p id="remoteStatus" role="status"></p>
+    <div id="remoteKeyRow" hidden><label class="field">x-api-key<input id="remoteSecret" readonly autocomplete="off" spellcheck="false"></label></div>
+    <details id="remoteCheck" hidden>
+      <summary id="remoteCheckLabel"></summary>
+      <label class="field">x-api-key<input type="password" id="remoteCheckKey" autocomplete="off" spellcheck="false"></label>
+      <button type="button" id="remoteCheckRun"></button>
+      <p role="status" id="remoteCheckResult"></p>
+    </details>
+    <div id="remoteConnections"></div>
+    <div class="row"><button class="primary" id="remoteCreate" disabled></button></div>
+  </details>
+  <div class="row"><button id="remoteClose"></button></div>
+</dialog>
+<dialog id="mcpDialog" aria-labelledby="mcpTitle">
+  <h2 id="mcpTitle"></h2>
+  <p>Only this snapshot is shared. Your assistant may send it to a remote model. Switching projects or quitting Cutflow revokes access.</p>
+  <label id="mcpNoteRow"><input type="checkbox" id="mcpNote"> <span>Include my resume note</span></label>
+  <pre id="mcpPreview" data-no-i18n></pre>
+  <p id="mcpFeedback" role="status"></p>
+  <textarea id="mcpConfig" aria-label="MCP JSON" readonly hidden spellcheck="false"></textarea>
+  <div class="row"><button type="button" id="mcpClose">Close</button><button type="button" class="primary" id="mcpAction"></button></div>
+</dialog>
+<script src="/app/privacy.js"></script>
 </body>
 </html>
