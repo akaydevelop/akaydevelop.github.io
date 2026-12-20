@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Explicit language links always take priority, even when storage is blocked.
+      if (new URLSearchParams(location.search).get("lang") !== "pt") {
+        let language;
+        try {
+          language = localStorage.getItem("cutflow-site-language");
+        } catch {}
+        if (
+          language === "en" ||
+          (!language && !/^pt(-|$)/i.test(navigator.language))
+        ) {
+          location.replace("en.html" + location.search + location.hash);
+        }
+      }
+    </script>
+    <title>Cutflow — Organize sua edição de vídeo</title>
+    <meta
+      name="description"
+      content="Cutflow é uma ferramenta gratuita de organização para quem edita vídeos, pensada para pessoas com TDAH. Acompanhe etapas, prazos e revisões com marcações de tempo."
+    />
+    <link rel="icon" href="logo.svg" />
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://akaydevelop.github.io/?lang=pt"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://akaydevelop.github.io/en.html"
+    />
+    <meta
+      property="og:image"
+      content="https://akaydevelop.github.io/assets/etapas.png"
+    />
+    <link rel="stylesheet" href="home.css?v=3" /><link rel="stylesheet" href="proto-anim.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="brand" href="#top"
+        ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <rect x="2" y="2" width="60" height="60" rx="17" fill="#ec7f94" />
+          <path
+            d="M18 12H46Q51 12 51 17V35.5Q51 38 49 39.6L35 51.2Q32 53.6 29 51.2L15 39.6Q13 38 13 35.5V17Q13 12 18 12Z"
+            fill="#1a1116"
+          />
+          <rect
+            x="19.2"
+            y="25"
+            width="3.6"
+            height="8"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+          <rect
+            x="24.7"
+            y="21.5"
+            width="3.6"
+            height="15"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+          <rect
+            x="30.2"
+            y="18"
+            width="3.6"
+            height="22"
+            rx="1.8"
+            fill="#f2f4db"
+          />
+          <rect
+            x="35.7"
+            y="21.5"
+            width="3.6"
+            height="15"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+          <rect
+            x="41.2"
+            y="25"
+            width="3.6"
+            height="8"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+        </svg>
+        Cutflow</a
+      >
+      <div class="links">
+        <a href="#tour">Como funciona</a><a href="#revisoes">Revisões</a
+        ><a href="#foco">Modo Foco</a>
+      </div>
+      <div class="nav-end">
+        <div class="languages">
+          <a
+            href="?lang=pt"
+            lang="pt-BR"
+            aria-label="Português"
+            aria-current="page"
+            >PT</a
+          ><a href="en.html" lang="en" aria-label="English">EN</a>
+        </div>
+        <a class="btn small" href="#baixar">Baixar Cutflow</a>
+      </div>
+    </nav>
+    <main id="top">
+      <div class="hero wrap">
+        <h1>Retome a edição<br /><em>de onde parou.</em></h1>
+        <p>
+          O Cutflow organiza as etapas, os prazos e as revisões dos seus vídeos.
+          Abra um projeto e veja qual é o próximo passo.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#revisoes">Experimentar uma revisão</a
+          ><a href="#tour" id="watch">Ver por dentro ↓</a>
+        </div>
+      </div>
+      <section class="stage" id="tour" aria-label="Telas do Cutflow">
+        <div class="tabs" aria-label="Escolha uma tela">
+          <button data-key="etapas" aria-pressed="true">Etapas</button
+          ><button data-key="inicio" aria-pressed="false">Projetos</button
+          ><button data-key="revisao" aria-pressed="false">Revisões</button
+          ><button data-key="foco" aria-pressed="false">Foco</button>
+        </div>
+        <div class="tracks" aria-hidden="true">
+          <div class="track" style="--tone: #ee859c">
+            <i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 3v54M6 8v44M10 17v26M14 28v4M18 19v22M22 14v32M26 12v36M30 15v30M34 20v20M38 25v10M42 28v4M46 27v6M50 24v12M54 19v22M58 15v30M62 14v32M66 16v28M70 23v14M74 23v14M78 13v34M82 5v50M86 2v56M90 4v52M94 11v38M98 20v20M102 26v8M106 18v24M110 15v30M114 15v30M118 19v22M122 24v12M126 27v6M130 28v4M134 25v10M138 21v18M142 15v30M146 12v36M150 12v36M154 17v26M158 25v10M162 20v20M166 10v40M170 4v52M174 2v56M178 6v48M182 14v32M186 24v12M190 24v12M194 18v24M198 17v26M202 19v22M206 23v14M210 27v6M214 27v6M218 27v6M222 23v14M226 17v26M230 12v36M234 9v42M238 11v38M242 18v24M246 28v4M250 17v26M254 8v44M258 3v54M262 4v52M266 9v42M270 17v26M274 26v8M278 23v14M282 19v22M286 20v20M290 23v14M294 27v6M298 26v8"
+                /></svg></i
+            ><i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 6v48M6 3v54M10 4v52M14 10v40M18 19v22M22 28v4M26 21v18M30 18v24M34 19v22M38 22v16M42 26v8M46 27v6M50 27v6M54 25v10M58 19v22M62 13v34M66 9v42M70 9v42M74 14v32M78 23v14M82 22v16M86 12v36M90 5v50M94 3v54M98 7v46M102 14v32M106 22v16M110 26v8M114 21v18M118 20v20M122 23v14M126 26v8M130 26v8M134 26v8M138 28v4M142 22v16M146 15v30M150 9v42M154 7v46M158 9v42M162 16v28M166 26v8M170 19v22M174 10v40M178 5v50M182 5v50M186 10v40M190 17v26M194 25v10M198 25v10M202 22v16M206 23v14M210 27v6M214 26v8M218 24v12M222 25v10M226 26v8M230 19v22M234 12v36M238 6v48M242 5v50M246 9v42M250 18v24M254 27v6M258 16v28M262 9v42M266 6v48M270 7v46M274 13v34M278 20v20M282 27v6M286 25v10M290 24v12M294 27v6M298 25v10"
+                /></svg></i
+            ><i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 24v12M6 14v32M10 7v46M14 5v50M18 8v44M22 14v32M26 22v16M30 27v6M34 24v12M38 24v12M42 26v8M46 26v8M50 23v14M54 23v14M58 27v6M62 22v16M66 14v32M70 8v44M74 5v50M78 7v46M82 13v34M86 24v12M90 21v18M94 12v36M98 7v46M102 7v46M106 11v38M110 18v24M114 25v10M118 27v6M122 25v10M126 27v6M130 26v8M134 22v16M138 21v18M142 23v14M146 27v6M150 19v22M154 11v38M158 5v50M162 4v52M166 7v46M170 16v28M174 27v6M178 19v22M182 11v38M186 8v44M190 9v42M194 14v32M198 21v18M202 27v6M206 27v6M210 27v6M214 26v8M218 22v16M222 19v22M226 19v22M230 24v12M234 25v10M238 16v28M242 8v44M246 3v54M250 4v52M254 9v42M258 19v22M262 26v8M266 17v26M270 11v38M274 10v40M278 13v34M282 18v24M286 24v12M290 28v4M294 28v4M298 26v8"
+                /></svg
+            ></i>
+          </div>
+          <div class="track" style="--tone: #5cbfaa">
+            <i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 23v14M6 13v34M10 6v48M14 5v50M18 8v44M22 15v30M26 22v16M30 27v6M34 23v14M38 23v14M42 26v8M46 26v8M50 23v14M54 24v12M58 28v4M62 22v16M66 14v32M70 7v46M74 5v50M78 7v46M82 14v32M86 25v10M90 20v20M94 11v38M98 7v46M102 7v46M106 11v38M110 18v24M114 25v10M118 26v8M122 25v10M126 27v6M130 26v8M134 22v16M138 21v18M142 23v14M146 27v6M150 18v24M154 10v40M158 5v50M162 4v52M166 8v44M170 17v26M174 28v4M178 18v24M182 11v38M186 8v44M190 9v42M194 15v30M198 21v18M202 27v6M206 26v8M210 27v6M214 26v8M218 22v16M222 19v22M226 20v20M230 24v12M234 24v12M238 15v30M242 7v46M246 3v54M250 4v52M254 10v40M258 20v20M262 26v8M266 16v28M270 11v38M274 10v40M278 13v34M282 18v24M286 24v12M290 28v4M294 28v4M298 26v8"
+                /></svg></i
+            ><i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 26v8M6 19v22M10 10v40M14 6v48M18 7v46M22 12v36M26 19v22M30 26v8M34 26v8M38 24v12M42 26v8M46 26v8M50 23v14M54 22v16M58 24v12M62 26v8M66 17v26M70 10v40M74 5v50M78 4v52M82 9v42M86 18v24M90 27v6M94 17v26M98 10v40M102 7v46M106 10v40M110 15v30M114 22v16M118 27v6M122 26v8M126 27v6M130 26v8M134 22v16M138 20v20M142 20v20M146 25v10M150 23v14M154 14v32M158 7v46M162 3v54M166 5v50M170 11v38M174 21v18M178 24v12M182 15v30M186 10v40M190 9v42M194 13v34M198 19v22M202 25v10M206 28v4M210 27v6M214 26v8M218 22v16M222 18v24M226 17v26M230 20v20M234 27v6M238 20v20M242 11v38M246 4v52M250 2v56M254 6v48M258 14v32M262 24v12M266 22v16M270 14v32M274 11v38M278 12v36M282 17v26M286 22v16M290 27v6M294 28v4M298 26v8"
+                /></svg></i
+            ><i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 20v20M6 25v10M10 15v30M14 9v42M18 7v46M22 10v40M26 16v28M30 23v14M34 28v4M38 26v8M42 27v6M46 26v8M50 22v16M54 20v20M58 21v18M62 26v8M66 22v16M70 13v34M74 6v48M78 3v54M82 5v50M86 12v36M90 23v14M94 23v14M98 14v32M102 9v42M106 9v42M110 13v34M114 19v22M118 25v10M122 27v6M126 27v6M130 26v8M134 22v16M138 19v22M142 18v24M146 21v18M150 28v4M154 19v22M158 10v40M162 4v52M166 3v54M170 7v46M174 15v30M178 26v8M182 20v20M186 13v34M190 11v38M194 12v36M198 17v26M202 23v14M206 27v6M210 28v4M214 26v8M218 22v16M222 18v24M226 16v28M230 17v26M234 22v16M238 25v10M242 15v30M246 7v46M250 2v56M254 3v54M258 9v42M262 18v24M266 28v4M270 19v22M274 14v32M278 13v34M282 16v28M286 21v18M290 25v10M294 28v4M298 27v6"
+                /></svg
+            ></i>
+          </div>
+          <div class="track" style="--tone: #eba65c">
+            <i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 21v18M6 11v38M10 5v50M14 5v50M18 9v42M22 16v28M26 24v12M30 26v8M34 23v14M38 23v14M42 26v8M46 26v8M50 24v12M54 25v10M58 27v6M62 20v20M66 12v36M70 7v46M74 5v50M78 9v42M82 17v26M86 27v6M90 18v24M94 10v40M98 6v48M102 7v46M106 12v36M110 19v22M114 26v8M118 25v10M122 24v12M126 27v6M130 26v8M134 23v14M138 22v16M142 25v10M146 25v10M150 17v26M154 9v42M158 4v52M162 5v50M166 10v40M170 19v22M174 26v8M178 16v28M182 9v42M186 7v46M190 10v40M194 16v28M198 23v14M202 28v4M206 26v8M210 27v6M214 26v8M218 22v16M222 20v20M226 21v18M230 26v8M234 22v16M238 13v34M242 6v48M246 3v54M250 5v50M254 12v36M258 22v16M262 23v14M266 14v32M270 10v40M274 9v42M278 13v34M282 19v22M286 25v10M290 28v4M294 27v6M298 26v8"
+                /></svg></i
+            ><i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 5v50M6 12v36M10 22v16M14 23v14M18 15v30M22 11v38M26 12v36M30 16v28M34 21v18M38 26v8M42 28v4M46 27v6M50 23v14M54 19v22M58 15v30M62 15v30M66 20v20M70 28v4M74 19v22M78 9v42M82 3v54M86 2v56M90 7v46M94 15v30M98 25v10M102 22v16M106 15v30M110 13v34M114 15v30M118 20v20M122 25v10M126 28v4M130 28v4M134 24v12M138 19v22M142 15v30M146 13v34M150 15v30M154 21v18M158 26v8M162 15v30M166 7v46M170 2v56M174 3v54M178 9v42M182 18v24M186 28v4M190 20v20M194 16v28M198 16v28M202 19v22M206 24v12M210 27v6M214 28v4M218 26v8M222 21v18M226 15v30M230 11v38M234 11v38M238 15v30M242 23v14M246 23v14M250 12v36M254 5v50M258 2v56M262 5v50M266 12v36M270 21v18M274 26v8M278 20v20M282 18v24M286 19v22M290 23v14M294 27v6M298 27v6"
+                /></svg></i
+            ><i
+              ><svg preserveAspectRatio="none" viewBox="0 0 300 60">
+                <path
+                  stroke="#2a1720"
+                  stroke-width="1.8"
+                  d="M2 13v34M6 5v50M10 3v54M14 6v48M18 13v34M22 22v16M26 26v8M30 21v18M34 20v20M38 22v16M42 26v8M46 26v8M50 25v10M54 28v4M58 23v14M62 16v28M66 10v40M70 7v46M74 8v44M78 15v30M82 25v10M86 20v20M90 10v40M94 5v50M98 5v50M102 9v42M106 16v28M110 24v12M114 25v10M118 22v16M122 23v14M126 26v8M130 26v8M134 24v12M138 25v10M142 27v6M146 20v20M150 12v36M154 7v46M158 5v50M162 9v42M166 17v26M170 28v4M174 17v26M178 9v42M182 6v48M186 7v46M190 13v34M194 20v20M198 27v6M202 25v10M206 24v12M210 27v6M214 26v8M218 22v16M222 22v16M226 25v10M230 24v12M234 16v28M238 9v42M242 4v52M246 5v50M250 10v40M254 20v20M258 25v10M262 15v30M266 9v42M270 7v46M274 10v40M278 16v28M282 23v14M286 28v4M290 26v8M294 27v6M298 25v10"
+                /></svg
+            ></i>
+          </div>
+        </div>
+        <button class="screen" aria-label="Ampliar tela do exemplo">
+          <img
+            id="shot"
+            src="assets/etapas.png"
+            width="1800"
+            height="1088"
+            style="height: auto"
+            alt="Etapas de edição de um episódio de animação"
+          />
+        </button>
+        <p class="wrap" id="caption" aria-live="polite">
+          Divida o vídeo em etapas, do primeiro corte à exportação. A tarefa em
+          destaque mostra por onde continuar.
+        </p>
+      </section>
+      <section class="wrap split" id="revisoes">
+        <div>
+          <h2>O cliente mandou <em>mais uma revisão.</em></h2>
+          <p>
+            Cole as notas com marcações de tempo no Cutflow. Cada ajuste vira um
+            item que você pode marcar assim que resolver.
+          </p>
+          <button class="link" data-jump="revisao">Ver a revisão no app</button>
+        </div>
+        <div class="sample">
+          <div class="row">
+            <small>Exemplo interativo</small
+            ><small id="count" aria-live="polite">0 de 3</small>
+          </div>
+          <h3>Revisão 1</h3>
+          <button class="note" aria-pressed="false">
+            <i aria-hidden="true">✓</i><time>00:21</time
+            ><span>Ajustar a entrada do balão de fala</span></button
+          ><button class="note" aria-pressed="false">
+            <i aria-hidden="true">✓</i><time>02:10</time
+            ><span>Baixar a música durante as falas</span></button
+          ><button class="note" aria-pressed="false">
+            <i aria-hidden="true">✓</i><time>02:43</time
+            ><span>Inserir o som da porta abrindo</span>
+          </button>
+          <div class="meter"><div style="width: 0%"></div></div>
+          <div class="row">
+            <small id="hint">Marque um ajuste para testar.</small
+            ><button id="reset" class="link">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+      <section class="focus" id="foco">
+        <div class="wrap split">
+          <button class="screen" aria-label="Ampliar modo Foco">
+            <img
+              src="assets/foco.png"
+              width="1800"
+              height="1088"
+              style="height: auto"
+              alt="Modo Foco com tarefa, cronômetro e espaço para anotar ideias"
+            />
+          </button>
+          <div>
+            <h2>Uma tarefa de cada vez.</h2>
+            <p>
+              Aperte F para deixar só a tarefa atual, o cronômetro e um espaço
+              para ideias. Lembrou de algo para a thumbnail? Anote ali e
+              continue o corte.
+            </p>
+            <button class="link" data-jump="foco">Explorar o modo Foco</button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap split origin" id="sobre">
+        <h2>Por que criei <em>o Cutflow?</em></h2>
+        <div>
+          <p>
+            Sou a Akay, editora de vídeo, VTuber e musicista. Edito desde 2015.
+            Hoje, boa parte do meu trabalho é transformar horas de live em
+            cortes curtos e criar Shorts, às vezes desde o storyboard.
+          </p>
+          <p>
+            Criei o Cutflow porque, ao voltar a uma edição, eu queria saber onde
+            tinha parado. Faltava acertar o áudio? Rever um corte? Agora deixo o
+            próximo passo anotado e cada pedido de revisão no minuto certo do
+            vídeo.
+          </p>
+          <p>
+            As cores vivas vêm de uma escolha que fiz pensando em quem tem TDAH.
+            Cada etapa tem sua própria cor, e a tarefa atual ganha destaque.
+            Assim, basta bater o olho pra saber onde retomar, sem reler a lista
+            inteira.
+          </p>
+          <a
+            class="link"
+            href="https://akayeditor.com/"
+            target="_blank"
+            rel="noopener"
+            >Conheça meu trabalho ↗</a
+          >
+        </div>
+      </section>
+      <section id="baixar" class="end wrap">
+        <h2>Qual é o próximo corte?</h2>
+        <p>
+          Use o Cutflow grátis no navegador ou baixe o aplicativo para trabalhar
+          no seu computador.
+        </p>
+        <div class="actions">
+          <a class="btn" href="https://akaydevelop.github.io/app/?lang=pt"
+            >Abrir no navegador</a
+          ><a
+            href="https://github.com/akaydevelop/cutflow-releases/releases/download/v0.16.0/Cutflow_0.16.0_x64-setup.exe"
+            >Windows · x64</a
+          ><a
+            href="https://github.com/akaydevelop/cutflow-releases/releases/download/v0.16.0/Cutflow_0.16.0_amd64.AppImage"
+            >Linux · AppImage</a
+          >
+        </div>
+        <div class="download">
+          <a
+            href="https://github.com/akaydevelop/cutflow-releases/releases/latest"
+            >Todas as opções de download</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top"
+        ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <rect x="2" y="2" width="60" height="60" rx="17" fill="#ec7f94" />
+          <path
+            d="M18 12H46Q51 12 51 17V35.5Q51 38 49 39.6L35 51.2Q32 53.6 29 51.2L15 39.6Q13 38 13 35.5V17Q13 12 18 12Z"
+            fill="#1a1116"
+          />
+          <rect
+            x="19.2"
+            y="25"
+            width="3.6"
+            height="8"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+          <rect
+            x="24.7"
+            y="21.5"
+            width="3.6"
+            height="15"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+          <rect
+            x="30.2"
+            y="18"
+            width="3.6"
+            height="22"
+            rx="1.8"
+            fill="#f2f4db"
+          />
+          <rect
+            x="35.7"
+            y="21.5"
+            width="3.6"
+            height="15"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+          <rect
+            x="41.2"
+            y="25"
+            width="3.6"
+            height="8"
+            rx="1.8"
+            fill="#ec7f94"
+          />
+        </svg>
+        Cutflow</a
+      ><a href="#sobre">Sobre a Akay</a><a href="privacy.html">Privacidade</a
+      ><a href="https://github.com/akaydevelop/cutflow-releases/issues"
+        >Contato</a
+      >
+    </footer>
+    <dialog><button autofocus>Fechar ×</button><img alt="" /></dialog>
+    <script src="home.js?v=2"></script>
+  <script src="proto-anim.js"></script></body>
+</html>
+

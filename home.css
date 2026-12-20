@@ -277,6 +277,7 @@ p {
   flex: 1;
 }
 .note time {
+  min-width: 3.1em;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   color: #76d6bf;
@@ -288,13 +289,27 @@ p {
   height: 21px;
   border: 2px solid #937c87;
   border-radius: 7px;
-  color: transparent;
+  font-size: 0;
+  line-height: 0;
   font-style: normal;
+  position: relative;
+  flex: none;
+}
+.note i::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #16231f;
+  opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .note[aria-pressed="true"] i {
   background: #76d6bf;
-  color: #16231f;
   border-color: #76d6bf;
+}
+.note[aria-pressed="true"] i::after {
+  opacity: 1;
 }
 .note[aria-pressed="true"] span {
   text-decoration: line-through;
