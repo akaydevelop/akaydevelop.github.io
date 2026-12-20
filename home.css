@@ -510,12 +510,33 @@ footer .brand {
   align-items: center;
   gap: 15px;
 }
-.nav-end a[lang] {
-  font-size: 14px;
+.languages {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #241c20;
 }
-@media (max-width: 720px) {
+.languages a {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.languages a[aria-current],
+.languages a:hover {
+  background: #412a33;
+  color: var(--pink);
+}
+@media (max-width: 860px) {
   .links {
     display: none;
+  }
+}
+@media (max-width: 370px) {
+  nav .brand {
+    font-size: 0;
+    gap: 0;
   }
 }
 @media (max-width: 480px) {

@@ -1,18 +1,37 @@
 const q = (s) => document.querySelector(s),
   all = (s) => document.querySelectorAll(s);
-const descriptions = {
-  etapas: q("#caption").textContent,
-  inicio:
-    "Compare prazos e progresso dos projetos. Use “Continuar” para abrir a tarefa sugerida.",
-  revisao:
-    "Confira as notas do episódio por trecho e categoria. Marque cada correção conforme avança.",
-  foco: "Comece um período de foco e mantenha a tarefa à vista enquanto edita.",
-};
+const english = document.documentElement.lang === "en";
+all(".languages a").forEach((link) => {
+  link.addEventListener("click", () => {
+    try {
+      localStorage.setItem("cutflow-site-language", link.lang.split("-")[0]);
+    } catch {
+      // The destination URL still selects the requested language.
+    }
+  });
+});
+const descriptions = english
+  ? {
+      etapas: q("#caption").textContent,
+      inicio:
+        "Compare deadlines and progress across projects. Choose “Let’s go” to open the suggested task.",
+      revisao:
+        "Browse feedback by timestamp and category. Check off each change as you go.",
+      foco: "Start a focus session and keep your current task in sight while you edit.",
+    }
+  : {
+      etapas: q("#caption").textContent,
+      inicio:
+        "Compare prazos e progresso dos projetos. Use “Continuar” para abrir a tarefa sugerida.",
+      revisao:
+        "Confira as notas do episódio por trecho e categoria. Marque cada correção conforme avança.",
+      foco: "Comece um período de foco e mantenha a tarefa à vista enquanto edita.",
+    };
 function select(key) {
   all("[data-key]").forEach((b) =>
     b.setAttribute("aria-pressed", b.dataset.key === key),
   );
-  q("#shot").src = "assets/" + key + ".png";
+  q("#shot").src = (english ? "assets/en/" : "assets/") + key + ".png";
   q("#shot").alt = descriptions[key];
   q("#caption").textContent = descriptions[key];
 }
@@ -42,14 +61,23 @@ modal.onclick = (e) => {
 };
 function update() {
   let n = all(".note[aria-pressed=true]").length;
-  q("#count").textContent = n + " de 3";
+  q("#count").textContent = n + (english ? " of 3" : " de 3");
   q(".meter div").style.width = (n / 3) * 100 + "%";
-  q("#hint").textContent = [
-    "Marque um ajuste para testar.",
-    "Faltam dois ajustes.",
-    "Falta um ajuste.",
-    "Revisão concluída!",
-  ][n];
+  q("#hint").textContent = (
+    english
+      ? [
+          "Check off a note to try it.",
+          "Two changes left.",
+          "One change left.",
+          "Revision complete!",
+        ]
+      : [
+          "Marque um ajuste para testar.",
+          "Faltam dois ajustes.",
+          "Falta um ajuste.",
+          "Revisão concluída!",
+        ]
+  )[n];
 }
 all(".note").forEach(
   (b) =>

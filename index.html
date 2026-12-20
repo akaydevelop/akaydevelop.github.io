@@ -3,12 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Explicit language links always take priority, even when storage is blocked.
+      if (new URLSearchParams(location.search).get("lang") !== "pt") {
+        let language;
+        try {
+          language = localStorage.getItem("cutflow-site-language");
+        } catch {}
+        if (
+          language === "en" ||
+          (!language && !/^pt(-|$)/i.test(navigator.language))
+        ) {
+          location.replace("en.html" + location.search + location.hash);
+        }
+      }
+    </script>
     <title>Cutflow — Organize sua edição de vídeo</title>
     <meta
       name="description"
       content="Cutflow é uma ferramenta gratuita de organização para quem edita vídeos, pensada para pessoas com TDAH. Acompanhe etapas, prazos e revisões com marcações de tempo."
     />
     <link rel="icon" href="logo.svg" />
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://akaydevelop.github.io/?lang=pt"
+    />
     <link
       rel="alternate"
       hreflang="en"
@@ -18,7 +38,7 @@
       property="og:image"
       content="https://akaydevelop.github.io/assets/etapas.png"
     />
-    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="home.css?v=2" />
   </head>
   <body>
     <nav>
@@ -77,8 +97,16 @@
         ><a href="#foco">Modo Foco</a>
       </div>
       <div class="nav-end">
-        <a href="en.html" lang="en" aria-label="English">EN</a
-        ><a class="btn small" href="#baixar">Baixar Cutflow</a>
+        <div class="languages">
+          <a
+            href="?lang=pt"
+            lang="pt-BR"
+            aria-label="Português"
+            aria-current="page"
+            >PT</a
+          ><a href="en.html" lang="en" aria-label="English">EN</a>
+        </div>
+        <a class="btn small" href="#baixar">Baixar Cutflow</a>
       </div>
     </nav>
     <main id="top">
@@ -279,7 +307,7 @@
           no seu computador.
         </p>
         <div class="actions">
-          <a class="btn" href="https://akaydevelop.github.io/app/"
+          <a class="btn" href="https://akaydevelop.github.io/app/?lang=pt"
             >Abrir no navegador</a
           ><a
             href="https://github.com/akaydevelop/cutflow-releases/releases/download/v0.16.0/Cutflow_0.16.0_x64-setup.exe"
@@ -353,6 +381,6 @@
       >
     </footer>
     <dialog><button autofocus>Fechar ×</button><img alt="" /></dialog>
-    <script src="home.js"></script>
+    <script src="home.js?v=2"></script>
   </body>
 </html>
