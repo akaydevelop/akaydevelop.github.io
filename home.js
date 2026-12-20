@@ -90,3 +90,70 @@ q("#reset").onclick = () => {
   all(".note").forEach((b) => b.setAttribute("aria-pressed", "false"));
   update();
 };
+
+// animações
+document.body.classList.add("anim");
+[
+  [".hero + .stage .screen", ""],
+  ["#revisoes > div:first-child", "left"],
+  ["#revisoes .sample", "right"],
+  ["#foco .split > div", "left"],
+  ["#foco .screen", "right"],
+  ["#sobre > *", ""],
+  ["#baixar > *", ""],
+].forEach(([sel, dir]) =>
+  all(sel).forEach((el, i) => {
+    el.dataset.r = dir;
+    el.style.setProperty("--d", i * 90 + "ms");
+  }),
+);
+const io = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    }),
+  { threshold: 0.18 },
+);
+all("[data-r]").forEach((el) => io.observe(el));
+const tabs = q(".tabs"),
+  ind = document.createElement("span");
+ind.className = "ind";
+tabs.prepend(ind);
+function moveInd(animate = true) {
+  const b = tabs.querySelector('[aria-pressed="true"]');
+  if (!b) return;
+  if (!animate) ind.style.transition = "none";
+  ind.style.width = b.offsetWidth + "px";
+  ind.style.transform = "translateX(" + b.offsetLeft + "px)";
+  if (!animate) {
+    void ind.offsetWidth;
+    ind.style.transition = "";
+  }
+}
+function restart(el, cls) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+all("[data-key], [data-jump]").forEach((b) =>
+  b.addEventListener("click", () => {
+    moveInd();
+    restart(q("#shot"), "swap");
+  }),
+);
+addEventListener("resize", () => moveInd(false));
+moveInd(false);
+document.fonts?.ready.then(() => moveInd(false));
+all(".note, #reset").forEach((b) =>
+  b.addEventListener("click", () => {
+    restart(q("#hint"), "tick");
+    q(".sample").classList.remove("done");
+    if (all(".note[aria-pressed=true]").length === 3) {
+      void q(".sample").offsetWidth;
+      q(".sample").classList.add("done");
+    }
+  }),
+);
