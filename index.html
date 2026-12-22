@@ -2,22 +2,9 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>
-      // Explicit language links always take priority, even when storage is blocked.
-      if (new URLSearchParams(location.search).get("lang") !== "pt") {
-        let language;
-        try {
-          language = localStorage.getItem("cutflow-site-language");
-        } catch {}
-        if (
-          language === "en" ||
-          (!language && !/^pt(-|$)/i.test(navigator.language))
-        ) {
-          location.replace("en.html" + location.search + location.hash);
-        }
-      }
-    </script>
+    <script src="language.js"></script>
     <title>Cutflow — Organize sua edição de vídeo</title>
     <meta
       name="description"
